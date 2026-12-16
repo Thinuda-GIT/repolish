@@ -1,0 +1,5 @@
+dist/
+coverage/
+tests/fixtures/
+CHANGELOG.md
+CODE_OF_CONDUCT.md

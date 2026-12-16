@@ -1,0 +1,61 @@
+{
+  "name": "repolish",
+  "version": "0.1.0",
+  "description": "Score how ready your repository is for open source, and generate the missing files in one command.",
+  "keywords": [
+    "github",
+    "open-source",
+    "readme",
+    "repository-health",
+    "best-practices",
+    "cli",
+    "github-actions"
+  ],
+  "license": "MIT",
+  "author": "Thinuda-GIT",
+  "homepage": "https://github.com/Thinuda-GIT/repolish#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/repolish.git"
+  },
+  "bugs": "https://github.com/Thinuda-GIT/repolish/issues",
+  "type": "module",
+  "bin": {
+    "repolish": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && node dist/cli.js check . --min-score 90"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "commander": "^15.1.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
